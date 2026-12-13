@@ -2,7 +2,7 @@
 # 分担（2026-10-28 の評価から。LFM3 だけの版は router_llm_only.py）：
 #   - 命令かどうか・どの操作か → コードの決まり（LFM3 に任せると台本の文を 13〜15/67 件、命令と取り違えた）
 #   - 「〇〇のスライド」の行き先 → LFM3 に題名の一覧から選ばせる（言葉の意味で探すところだけ）
-# LFM3（llama-server, 127.0.0.1:8091）。起動は ~/Playground/pocs/2026-10-lfm3-tryout/serve.sh
+# LFM3（llama-server, 127.0.0.1:8091）。起動は ./run.sh
 import json
 import re
 import urllib.request

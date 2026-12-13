@@ -5,7 +5,6 @@ import time
 
 import numpy as np
 
-os.environ.setdefault("HF_HOME", os.path.expanduser("~/Playground/_shared/models/hf"))
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 RATE = 16000

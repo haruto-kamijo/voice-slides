@@ -1,11 +1,12 @@
 # ONNX 版（torch なし）と PyTorch 版（d1_server.py、127.0.0.1:8093）の P(話した) を、同じ音声・同じ問いで並べる
 # 設定は d1_probe.py の run_info と同じ：見本デッキ（pitch-fictional）の 4 枚 14 ステップ、say の声で「台本どおり」と「言い換え」、
 # 各ステップの音声に、そのステップのまとまり（話した）と次のステップのまとまり（話していない）を聞く
-#   HF_HOME=~/Playground/_shared/models/hf ../../.venv-d1/bin/python compare.py [cpu|coreml]
+#   ../../.venv-d1/bin/python compare.py [cpu|coreml]
 import ast
 import base64
 import hashlib
 import json
+import os
 import resource
 import subprocess
 import sys
@@ -27,7 +28,7 @@ import d1np  # noqa: E402
 
 CACHE = POC / "cache/d1"
 CACHE.mkdir(parents=True, exist_ok=True)
-slides = narration.load(Path.home() / "Projects/egatari-studio/examples/pitch-fictional/narration.md")
+slides = narration.load(Path(os.environ["VOICE_SLIDES_EVAL_DECK"]).expanduser() / "narration.md")
 
 
 def literal(path, name):
@@ -53,10 +54,13 @@ def server(clips, mine, nxt):
 
 
 def check_port():
-    r = subprocess.run([str(Path.home() / "Playground/_shared/bin/pg-port"), "--expect", "8093", "d1_server"], capture_output=True, text=True)
-    print(r.stdout.strip())
-    if r.returncode:
-        sys.exit("8093 が d1_server ではない")
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8093/health", timeout=3) as response:
+            if response.read() == b"voice-slides d1_server":
+                return
+    except OSError:
+        pass
+    sys.exit("127.0.0.1:8093 で d1_server.py を起動してください。")
 
 
 if __name__ == "__main__":

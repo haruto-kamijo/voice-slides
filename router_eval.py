@@ -10,7 +10,9 @@ import narration
 import importlib, os
 route = importlib.import_module(os.environ.get("ROUTER", "router")).route
 
-DECK = Path.home() / "Projects/egatari-studio/examples/pitch-fictional"
+if not os.environ.get("VOICE_SLIDES_EVAL_DECK"):
+    sys.exit("当時のデッキを VOICE_SLIDES_EVAL_DECK で指定してください。")
+DECK = Path(os.environ["VOICE_SLIDES_EVAL_DECK"]).expanduser()
 slides = narration.load(DECK / "narration.md")
 titles = [s["title"] for s in slides]
 

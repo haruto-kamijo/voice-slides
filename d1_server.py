@@ -2,7 +2,7 @@
 #   POST /judge  {"clips": [16kHz の int16 を base64], "units": [台本の情報のまとまり], "next": [次のステップのまとまり]}
 #             → {"mine": [P(話した)], "next": [P(話した)], "ms": 計算の時間}
 # torch が要るので .venv-d1 で動かす（run.sh が立てる）：
-#   HF_HOME=~/Playground/_shared/models/hf HF_HUB_OFFLINE=1 .venv-d1/bin/python d1_server.py
+#   .venv-d1/bin/python d1_server.py
 # 2026-10-29 の d1_probe.py（say の声）：そのステップのまとまりは P 中央値 0.92・最小 0.63、隣のステップのまとまりは 中央値 0.18・最大 0.52
 import base64
 import json
@@ -37,7 +37,7 @@ def judge(clips, units, nxt):
 
 class H(BaseHTTPRequestHandler):
     def do_GET(self):   # /health
-        self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+        self.send_response(200); self.end_headers(); self.wfile.write(b"voice-slides d1_server")
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))

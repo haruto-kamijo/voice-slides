@@ -6,19 +6,15 @@ voice-slides のリリースの技術選定のための試験。**オンボー�
 - 音声：`audio/` の 28 発話（三匹の子ぶたの台本の文 16・声の命令 12。macOS の say で作った 16kHz・モノラル）。正しい文字は `refs.json`
 - 目安：命令は言い終えてから 1 秒以内に動かしたい。音声認識は 1 発話 **0.5 秒以内**だと余裕がある、1 秒を超えると厳しい
 
-## この PC の Claude へ
+## 測定前の準備
 
-この README の手順で、下の表の全部を測ってください。**測る前に本人へ確認すること**：インストールしてよいか（Python は uv で、このフォルダの `.venv` に入れる）、ダウンロードしてよいか（モデルは合計 3〜4GB。置き場はこのフォルダの `models/`。git には入らない）。
-
-決まり（Playground 共通）：
-- commit するのはこのフォルダの `results/` だけ。push はしない（夜の pg-backup が上げる）。`git pull` が要るときは本人に任せる
-- whisper.cpp のサーバーはポート **8767**（`~/Playground/_shared/ports.md` に登録済み）。起動前に、使われていないことを確かめる
-- 測るときは、ほかの重い作業を止めておく（数字がぶれる）
+Python 環境はこのフォルダの `.venv`、モデル（合計 3〜4GB）は `models/` に置きます。
+whisper.cpp と speech.cpp の試験はポート **8767** を使います。ポートが空いていることを確かめ、片方ずつ起動してください。測定中は、ほかの重い作業を止めてください。
 
 ### 1. 準備
 
 ```powershell
-cd <Playground>\pocs\2026-10-voice-slides\bench\stt
+cd bench/stt
 uv venv -p 3.11 .venv
 uv pip install --python .venv faster-whisper sherpa-onnx numpy
 ```
@@ -83,4 +79,4 @@ GPU を使わない（CPU だけの）場合も測る（`speech serve --help` �
 .venv\Scripts\python bench_stt.py --table
 ```
 
-表と PC の情報を本人に見せ、`results\` を commit する（push はしない）。本人が Mac の会話（voice-slides）にこの表を渡す。
+測定結果は `results/` に保存されます。

@@ -7,14 +7,14 @@ voice-slides の台本の判定に使う d1-Omni-2B を、**PyTorch なしの ON
 - 中身：`d1np.py`（torch を使わない d1。公式の ONNX 版の Python コードのうち torch を使わない部品 `d1code/` をそのまま使い、残りを numpy で書いた。LFM Open License v1.0、`d1code/LICENSE`）
 - 「P 自分」は 0.8〜0.95、「P 別」は 0.1〜0.2 くらいなら答えは正しく出ている
 
-## この PC の Claude へ
+## 準備
 
-`../stt/README.md`（音声認識の速さ）と同じ決まりで進めてください。**測る前に本人へ確認すること**：インストールしてよいか、ダウンロードしてよいか（モデルは約 2.2GB〜3.8GB。置き場はこのフォルダの `models\`）。
+モデル（約 2.2GB〜3.8GB）は、このフォルダの `models/` に置きます。
 
 実行の口ごとに、別々の環境を作る（onnxruntime・onnxruntime-directml・onnxruntime-webgpu は同じ環境に入れると壊れる）：
 
 ```powershell
-cd <Playground>\pocs\2026-10-voice-slides\bench\d1
+cd bench/d1
 $env:HF_HOME = "$PWD\models\hf"
 
 # 1. CPU
@@ -35,4 +35,4 @@ uv venv -p 3.11 .venv-webgpu; uv pip install --python .venv-webgpu onnxruntime-w
 - 最初の行に「使われている口」が出る。DirectML・WebGPU を選んだのに CPU になっていたら、その旨を表に書き添える（パッケージが無い・GPU が対応していないなど）
 - DirectML は、4bit の行列計算（MatMulNBits）が GPU に乗らず CPU に戻ることがある。遅ければそれが理由かもしれない（その場合も数字はそのまま記録する）
 - 測るときは、ほかの重い作業を止めておく
-- 終わったら表を本人に見せ、`results\` だけを commit する（push はしない）
+- 測定結果は `results/` に保存されます。

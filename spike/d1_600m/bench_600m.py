@@ -1,5 +1,5 @@
 # d1-omni-600M（PyTorch、transformers）を、bench/d1 と同じ音声・同じ問い（その文を話したか／別の文を話したか）で測る。CPU と MPS
-#   HF_HOME=~/Playground/_shared/models/hf ../../.venv-d1/bin/python bench_600m.py [cpu|mps] [d1-omni-600M|d1-Omni-2B]
+#   ../../.venv-d1/bin/python bench_600m.py [cpu|mps] [d1-omni-600M|d1-Omni-2B]
 import json, sys, time, wave
 from pathlib import Path
 import numpy as np, torch

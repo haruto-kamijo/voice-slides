@@ -1,6 +1,6 @@
 # 判定の埋め込みを Ruri v3（cl-nagoya/ruri-v3-130m、Apache-2.0）で返すサーバー（127.0.0.1:8769、OpenAI 互換の /v1/embeddings）。
 # .venv-d1（torch・sentence-transformers）で動かす：.venv-d1/bin/python ruri_server.py [モデル名]
-# 2026-11-08：LFM2.5-Embedding（LFM Open License。年 1,000 万ドル以上の法人の商用は許諾の外）と比べて、精度はほぼ同じ・言い換えが 1 問多く通った（CLAUDE.md）
+# 2026-11-08：LFM2.5-Embedding（LFM Open License。年 1,000 万ドル以上の法人の商用は許諾の外）と比べて、精度はほぼ同じ・言い換えが 1 問多く通った
 # Ruri v3 は用途ごとに頭に付ける語が決まっている。文どうしの意味の近さは「」（何も付けない）なので、core.embed の prefix（query: / document:）は捨てる
 import json
 import sys
@@ -27,7 +27,7 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_GET(self):
-        if self.path.startswith("/v1/models"):   # pg-port --expect はここの id を見る
+        if self.path.startswith("/v1/models"):
             self._send({"data": [{"id": f"{NAME} (Ruri v3, voice-slides ruri_server)"}]})
         elif self.path.startswith("/health"):
             self._send({"status": "ok"})

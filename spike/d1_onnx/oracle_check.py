@@ -1,6 +1,6 @@
 # d1np.py（torch なし）の前処理が、公式の Python コード（torch・transformers 版）と同じかを確かめる。ここだけ torch を使う
 #   ids（行の組み立て）・question_ids・答えの位置・log-mel 特徴量・mel のフィルター
-#   HF_HOME=~/Playground/_shared/models/hf HF_HUB_OFFLINE=1 ../../.venv-d1/bin/python oracle_check.py
+#   HF_HUB_OFFLINE=1 ../../.venv-d1/bin/python oracle_check.py
 import shutil
 import sys
 import tempfile

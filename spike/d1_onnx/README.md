@@ -29,9 +29,9 @@
   - 行の詰め方（`attention.pack_set` の torch を使わない部分）、log-mel（`torch.stft` → `np.fft.rfft`）、音声の展開（`<|vision_start|>` ＋ `<|audio|>`×N ＋ `<|vision_end|>`、N＝ceil(フレーム数/8)）、答えの読み方
   - トークナイザーは `tokenizers`（Rust の tokenizers クレートの Python 版）で `tokenizer.json` をそのまま読む
 - `oracle_check.py`：公式の torch 版の前処理（`runner.SlotReader._sequences`・`Lfm3OmniFeatureExtractor`）と比べる。**ids・question_ids・答えの位置が完全に一致、log-mel の差 4e-6、mel のフィルターの差 0**
-- `compare.py`：PyTorch 版（127.0.0.1:8093、`pg-port --expect 8093 d1_server` で確かめてから）と同じ音声・同じ問いで P を並べる。結果は `compare_cpu.json`・`compare_webgpu.json`
+- `compare.py`：`d1_server.py`（127.0.0.1:8093）と同じ音声・同じ問いで P を並べる。当時のデッキのフォルダを `VOICE_SLIDES_EVAL_DECK` に指定する。結果は `compare_cpu.json`・`compare_webgpu.json`
 - `bench.py`：スレッド数・CoreML・プロファイル
-- モデル：`LiquidAI/d1-Omni-2B-ONNX` の `decoder_q4`（1.7GB）・`decoder_q4f16`（1.6GB）・`audio_encoder`（510MB、32bit）だけを共有の置き場に落とした（計 3.6GB）。WebGPU 用の環境は `spike/d1_onnx/.venv-webgpu`（onnxruntime-webgpu。普通の onnxruntime には WebGPU の口が無い）
+- モデル：`LiquidAI/d1-Omni-2B-ONNX` の `decoder_q4`（1.7GB）・`decoder_q4f16`（1.6GB）・`audio_encoder`（510MB、32bit）を試験で使用した（計 3.6GB）。モデルは Hugging Face のキャッシュを参照する。`D1_ONNX_DIR` で展開済みのフォルダも指定できる。WebGPU 用の環境は `spike/d1_onnx/.venv-webgpu`（onnxruntime-webgpu。普通の onnxruntime には WebGPU の口が無い）
 
 ## Rust に移すときに要る部品
 

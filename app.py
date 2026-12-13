@@ -1,6 +1,6 @@
 # 声でスライドを動かす本体。ブラウザで http://127.0.0.1:8766 を開くとスライドが出て、マイクの声で動く。
-#   - 話し終えたら自動で次へ（台本の各ステップを情報のまとまりに分け、全部話したら送る。判定は d1-Omni-2B（音声のまま。既定）か whisper の文字：VOICE_SLIDES_JUDGE=d1|text）。{mark:ID} の所を話し終えたら、その要素を光らせる
-#   - 判定の対象（2026-11-04 の仕様 A3＋B＋D）：メモがあればメモ、無ければスライドの文字（※・出典などは除く）。動画のある枚・[手動] の枚は自動で送らない（pages.py）
+#   - 話し終えたら自動で次へ（台本の各ステップを情報のまとまりに分け、全部話したら送る。判定は whisper の文字（既定）か d1-Omni-2B（音声のまま）：VOICE_SLIDES_JUDGE=text|d1）。{mark:ID} の所を話し終えたら、その要素を光らせる
+#   - 判定の対象は台本。Canva 連携ではメモが無ければスライドの文字を使い、動画のある枚は手動。どちらも [手動] を指定できる（pages.py）
 #   - 発表者用の画面：http://127.0.0.1:8766/presenter（今の枚・話した所／残り・聞き取った言葉・経過時間）
 #   - 「次お願いします」「1枚戻して」「市場のスライドに飛んで」「画面を暗くして」「この表を大きくして」「元に戻して」などの命令（router.py。行き先だけ LFM3）
 # 前提：LFM3（8091）と埋め込み（8092）の llama-server が動いていること（run.sh が立てる）
@@ -43,7 +43,7 @@ def print(*a, **kw):
 
 CANVA = os.environ.get("VOICE_SLIDES_CANVA")   # Canva のデザイン ID（あれば Egatari の代わりに Chrome の Canva を動かす）
 
-DECK_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "Projects/egatari-studio/examples/pitch-fictional").expanduser()
+DECK_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent / "decks/three-pigs").expanduser()
 DECK_HTML = Path(os.environ.get("VOICE_SLIDES_DECK_HTML") or DECK_DIR / "out/deck.html").expanduser()   # 書き出した .ega.html を直接使うときは VOICE_SLIDES_DECK_HTML
 # 流して見せる画像：「ステップの鍵=CSS セレクタ@秒」をカンマで並べる（例 s-o52alv:3=img.strip@14）。そのステップに来たら、
 # 画像を本文の高さいっぱいに大きくして左から右へゆっくり流す。スライドが変わるか「元に戻して」で消す（2026-11-19）
@@ -112,9 +112,9 @@ PORT = int(os.environ.get("VOICE_SLIDES_PORT", "8766"))
 clients = set()
 loop = None
 audio_q = queue.Queue()
-# 台本の判定：d1（既定。発話の音声のまま d1-Omni-2B に「この情報を話したか」を聞く。d1_server.py が要る）か
-# text（whisper の文字を埋め込み・文字の重なり・数で比べる）。どちらも情報のまとまりを全部話したら送る（順番・言い回しは問わない）
-JUDGE = os.environ.get("VOICE_SLIDES_JUDGE", "d1")
+# 台本の判定：d1（発話の音声のまま d1-Omni-2B に「この情報を話したか」を聞く。d1_server.py が要る）か
+# text（既定。whisper の文字を埋め込み・文字の重なり・数で比べる）。どちらも情報のまとまりを全部話したら送る（順番・言い回しは問わない）
+JUDGE = os.environ.get("VOICE_SLIDES_JUDGE", "text")
 tracker = D1Tracker() if JUDGE == "d1" else InfoTracker()
 cooldown_until = 0.0
 SCRIPT_TAU = TH["script"]   # （LFM は 0.6） 今か次のステップの台本にこれ以上近い発話は、命令の言葉を含んでいても命令にしない（core.SemTracker.near_script）

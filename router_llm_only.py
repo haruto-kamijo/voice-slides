@@ -1,5 +1,5 @@
 # 発話1つを「スライドへの命令」か「ただの発表の話」かに分け、命令なら道具（next / prev / goto / blackout）を呼ぶ。
-# LFM3（llama-server, 127.0.0.1:8091）を使う。起動は ~/Playground/pocs/2026-10-lfm3-tryout/serve.sh
+# LFM3（llama-server, 127.0.0.1:8091）を使う。起動は ./run.sh
 import json
 import re
 import urllib.request

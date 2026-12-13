@@ -1,6 +1,7 @@
 # マイクを使わずに通しで試す：macOS の読み上げ（say）で台本を声にして、発話の切り出し → 音声認識 → 命令の判定・自動送り を流す。
 # 正解は「各ステップの台本を言い終えた時刻」。自動送りがそれより前なら「早すぎ」、来なければ「送られない」。
 #   uv run python sim.py [スライド数=4] [--prompt] [--mode=bigram|embed|info|d1|llm] [--paraphrase] [--reverse]   --prompt: 音声認識に今のステップの題名を手がかりとして渡す
+import os
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,9 @@ import narration
 from core import RATE, STT, D1Tracker, InfoTracker, LLMJudge, Segmenter, SemTracker, Tracker
 from router import route
 
-DECK = Path.home() / "Projects/egatari-studio/examples/pitch-fictional"
+if "--paraphrase" in sys.argv and not os.environ.get("VOICE_SLIDES_EVAL_DECK"):
+    sys.exit("--paraphrase には当時のデッキを VOICE_SLIDES_EVAL_DECK で指定してください。")
+DECK = Path(os.environ.get("VOICE_SLIDES_EVAL_DECK") or Path(__file__).resolve().parent / "decks/three-pigs").expanduser()
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 n_slides = int(args[0]) if args else 4
 use_prompt = "--prompt" in sys.argv

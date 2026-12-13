@@ -2,11 +2,12 @@
 #   1. 命令：1発話の音声が「次・前・飛ぶ・暗く・なし」のどれか（台本の文67件＋命令32件。router_eval.py と同じ文）
 #   2. 情報を話したか：1ステップの音声（台本どおり・言い換え）に対し、そのステップの情報のまとまりと、次のステップのまとまりを「話したか」と聞く
 # 音声は macOS の say（Kyoko）で作る（cache/d1/ に置く）。モデルは transformers で動かす（trust_remote_code。LiquidAI の公式リポジトリのコード）
-#   HF_HOME=~/Playground/_shared/models/hf .venv-d1/bin/python d1_probe.py [cmd|info|all]
+#   VOICE_SLIDES_EVAL_DECK=デッキのフォルダ .venv-d1/bin/python d1_probe.py [cmd|info|all]
 #   （.venv-d1 は d1 専用の環境：uv venv -p 3.11 .venv-d1 && VIRTUAL_ENV=.venv-d1 uv pip install torch==2.14.1 torchvision transformers==5.21.0 pillow numpy）
 import ast
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -21,7 +22,9 @@ from core import units
 HERE = Path(__file__).parent
 CACHE = HERE / "cache/d1"
 CACHE.mkdir(parents=True, exist_ok=True)
-DECK = Path.home() / "Projects/egatari-studio/examples/pitch-fictional"
+if not os.environ.get("VOICE_SLIDES_EVAL_DECK"):
+    sys.exit("当時のデッキを VOICE_SLIDES_EVAL_DECK で指定してください。")
+DECK = Path(os.environ["VOICE_SLIDES_EVAL_DECK"]).expanduser()
 slides = narration.load(DECK / "narration.md")
 titles = [s["title"] for s in slides]
 

@@ -11,12 +11,14 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
+from huggingface_hub.constants import HF_HUB_CACHE
 
 from d1code import prompt as pr
 from d1code.calibration import Calibration
 from d1code.media import Media
 
-REPO = Path(os.path.expanduser("~/Playground/_shared/models/hf/hub/models--LiquidAI--d1-Omni-2B-ONNX/snapshots/2552a495cd0fc6d82f7911110f07bca7a05c11c6"))
+REPO = Path(os.environ.get("D1_ONNX_DIR") or Path(HF_HUB_CACHE) /
+            "models--LiquidAI--d1-Omni-2B-ONNX/snapshots/2552a495cd0fc6d82f7911110f07bca7a05c11c6").expanduser()
 
 
 class _Added:
