@@ -1,6 +1,6 @@
 # 1分で見せる台本（見本のデッキ「レポミル」を使う）
 
-使い方：`./run.sh` の代わりに `VOICE_SLIDES_NARRATION=demo/narration.md ./run.sh`。
+使い方：`VOICE_SLIDES_NARRATION=demo/narration.md ./run.sh decks/pitch-fictional`。デッキは Egatari Studio（https://github.com/egatari/egatari-studio 、MIT）の examples/pitch-fictional の写しで、社名も数字も架空です。
 下の「> 」の行を上から順に声に出す。〔 〕は声に出さない説明。台本の行は、言い終えて黙ると自動で次へ進む。
 
 > 株式会社レポミルです。社内のデータから、報告書の下書きを作るサービスを紹介します。
