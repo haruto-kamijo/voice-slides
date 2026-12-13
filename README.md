@@ -2,7 +2,7 @@
 
 話し終えたら自動で次に進む、日本語の発表スライドです。見本は「三匹の子ぶた」です。
 
-（記事の URL：公開時に入れる）
+紹介記事：[声だけで、スライドを操作する！？voice-slidesを作成した話（Qiita）](https://qiita.com/haruto-kamijo/items/b34ebc409c2f8fe144f4)
 
 ## できること
 
