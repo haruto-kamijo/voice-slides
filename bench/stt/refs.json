@@ -1,0 +1,142 @@
+{
+ "001.wav": {
+  "text": "三匹の子ぶたの家を、数字で比べます。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "002.wav": {
+  "text": "三匹は、違う材料で家を建てました。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "003.wav": {
+  "text": "わらの家は、1 日・千円。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "004.wav": {
+  "text": "木の家は、3 日・5 千円。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "005.wav": {
+  "text": "れんがの家は、10 日・2 万円。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "006.wav": {
+  "text": "早く安い家ほど、手間をかけていません。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "007.wav": {
+  "text": "オオカミが息を吹いて、家を倒しに来ました。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "008.wav": {
+  "text": "わらの家は、1 回で倒れました。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "009.wav": {
+  "text": "木の家は、3 回で倒れました。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "010.wav": {
+  "text": "れんがの家は、10 回吹いても倒れません。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "011.wav": {
+  "text": "手間をかけた家だけが残りました。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "012.wav": {
+  "text": "一度に作るなら、時間をかける価値があります。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "013.wav": {
+  "text": "急いで安く建てると、建て直すことになります。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "014.wav": {
+  "text": "1 日・千円の差より、倒れない差のほうが大きいのです。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "015.wav": {
+  "text": "時間をかけた家が、結局いちばん安くつきます。",
+  "kind": "script",
+  "voice": "Kyoko"
+ },
+ "016.wav": {
+  "text": "数字は説明のための架空のものです。",
+  "kind": "script",
+  "voice": "Otoya"
+ },
+ "017.wav": {
+  "text": "次お願いします",
+  "kind": "command",
+  "voice": "Kyoko"
+ },
+ "018.wav": {
+  "text": "一枚戻して",
+  "kind": "command",
+  "voice": "Otoya"
+ },
+ "019.wav": {
+  "text": "まとめのスライドに飛んで",
+  "kind": "command",
+  "voice": "Kyoko"
+ },
+ "020.wav": {
+  "text": "三つの家の建て方のスライドに戻って",
+  "kind": "command",
+  "voice": "Otoya"
+ },
+ "021.wav": {
+  "text": "この表を大きくして",
+  "kind": "command",
+  "voice": "Kyoko"
+ },
+ "022.wav": {
+  "text": "れんがの行を大きくして",
+  "kind": "command",
+  "voice": "Otoya"
+ },
+ "023.wav": {
+  "text": "元に戻して",
+  "kind": "command",
+  "voice": "Kyoko"
+ },
+ "024.wav": {
+  "text": "画面を暗くして",
+  "kind": "command",
+  "voice": "Otoya"
+ },
+ "025.wav": {
+  "text": "紙吹雪",
+  "kind": "command",
+  "voice": "Kyoko"
+ },
+ "026.wav": {
+  "text": "ドラムロールお願いします",
+  "kind": "command",
+  "voice": "Otoya"
+ },
+ "027.wav": {
+  "text": "三枚目を出して",
+  "kind": "command",
+  "voice": "Kyoko"
+ },
+ "028.wav": {
+  "text": "表紙に戻って",
+  "kind": "command",
+  "voice": "Otoya"
+ }
+}

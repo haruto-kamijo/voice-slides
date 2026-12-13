@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="default" data-egatari-seed="2886289614">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三匹の子ぶた：どの家がよかったか</title>
+<!-- 声で動くスライド（~/Playground/pocs/2026-10-voice-slides）の見本。台本の {mark:ID} と、表の行・棒の data-mark を一対一で揃えてある -->
+<style>
+/* 横棒グラフ（パーツを使わない。印の目印を棒の行に付けるため） */
+.hbars{display:flex;flex-direction:column;gap:26px;margin-top:22px}
+.hbar{display:grid;grid-template-columns:150px 1fr 230px;align-items:center;gap:18px;font-size:30px}
+.hbar .lab{font-weight:700;color:var(--title)}
+.hbar .track{height:46px;background:var(--base-wash);border-radius:6px;overflow:hidden}
+.hbar .fill{height:100%;background:var(--base);border-radius:6px}
+.hbar.keep .fill{background:var(--emph)}
+.hbar .val{font-variant-numeric:tabular-nums}
+.hbars .axis{font-size:22px;color:var(--muted);margin-left:168px}
+.houses td,.houses th{padding:12px 16px}
+.houses td.r,.houses th.r{text-align:right}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide cover noconcl static">
+  <div class="venue">声で動くスライドの見本</div>
+  <h1>三匹の子ぶた：どの家がよかったか</h1>
+  <div class="au">数字は説明のための架空のもの</div>
+</section>
+
+<section class="slide">
+  <h2>三つの家の建て方</h2>
+  <div class="body">
+    <p>三匹は、違う材料で家を建てた</p>
+    <table class="houses">
+      <tr><th>材料</th><th class="r">建てた日数</th><th class="r">費用</th></tr>
+      <tr data-step="1" data-mark="row-straw"><td>わら</td><td class="r">1 日</td><td class="r">千円</td></tr>
+      <tr data-step="2" data-mark="row-wood"><td>木</td><td class="r">3 日</td><td class="r">5 千円</td></tr>
+      <tr data-step="3" data-mark="row-brick"><td>れんが</td><td class="r">10 日</td><td class="r">2 万円</td></tr>
+    </table>
+  </div>
+  <div class="concl"><span>⇒ 早く安い家ほど、手間をかけていない</span></div>
+</section>
+
+<section class="slide">
+  <h2>オオカミの息に耐えた回数</h2>
+  <div class="body">
+    <p>オオカミが息を吹いて、家を倒しに来た（倒れるまでに吹いた回数）</p>
+    <div class="hbars">
+      <div class="hbar" data-step="1" data-mark="bar-straw"><span class="lab">わら</span><span class="track"><span class="fill" style="display:block;width:10%"></span></span><span class="val">1 回で倒れた</span></div>
+      <div class="hbar" data-step="2" data-mark="bar-wood"><span class="lab">木</span><span class="track"><span class="fill" style="display:block;width:30%"></span></span><span class="val">3 回で倒れた</span></div>
+      <div class="hbar keep" data-step="3" data-mark="bar-brick"><span class="lab">れんが</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="val">10 回でも倒れず</span></div>
+    </div>
+  </div>
+  <div class="concl"><span>⇒ 手間をかけた家だけが残った</span></div>
+</section>
+
+<section class="slide">
+  <h2>まとめ</h2>
+  <div class="body">
+    <ul>
+      <li data-step="1">急いで安く建てると、建て直すことになる</li>
+      <li data-step="2">1 日・千円の差より、倒れない差が大きい</li>
+    </ul>
+  </div>
+  <div class="concl"><span>⇒ 時間をかけた家が、結局いちばん安い</span></div>
+</section>
+
+</div>
+</body>
+</html>
