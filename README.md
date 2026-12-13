@@ -34,7 +34,7 @@ brew install uv llama.cpp
 3. 本体の準備ができると既定のブラウザで [スライド画面](http://127.0.0.1:8766/) が開きます。話した箇所、残り、聞き取った言葉は [発表者画面](http://127.0.0.1:8766/presenter) で確認できます。
 4. macOS がターミナルアプリのマイクへのアクセスを求めたら許可します。[見本の読み上げ原稿](decks/three-pigs/voice-script.md) を使って試せます。終了はターミナルで Ctrl-C です。
 
-もう1つの見本として、架空の会社のピッチのデッキ（[decks/pitch-fictional](decks/pitch-fictional)。Egatari Studio の examples の写し、MIT）も入れています。`VOICE_SLIDES_NARRATION=demo/narration.md ./run.sh decks/pitch-fictional` で起動し、[1分の台本](demo/narration.md) の「> 」の行を順に読むと、自動送りと声の命令をひととおり試せます。
+架空の会社のピッチのデッキでも試せます。[Egatari Studio](https://github.com/egatari/egatari-studio) の `examples/pitch-fictional` を書き出し（`out/deck.html` と `narration.md` があるフォルダ）、`VOICE_SLIDES_NARRATION=demo/narration.md ./run.sh <そのフォルダ>` で起動して、[1分の台本](demo/narration.md) の「> 」の行を順に読みます。このデッキはこのリポジトリには含めていません。
 
 ## 自分のデッキを使う
 
